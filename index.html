@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya ❤️ Sarib</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  background:linear-gradient(to bottom,#0f2027,#203a43,#2c5364);
+  color:white;
+  scroll-behavior:smooth;
+}
+
+/* ================= RAIN ================= */
+
+.rain{
+  position:fixed;
+  width:2px;
+  height:70px;
+  background:rgba(255,255,255,0.15);
+  animation:rain 2s linear infinite;
+  z-index:0;
+}
+
+@keyframes rain{
+  from{transform:translateY(-100px);}
+  to{transform:translateY(100vh);}
+}
+
+/* ================= SECTIONS ================= */
+
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+  position:relative;
+  z-index:2;
+}
+
+/* ================= FIRST PAGE ================= */
+
+.names{
+  font-family:'Great Vibes',cursive;
+  font-size:60px;
+}
+
+.tagline{
+  margin-top:15px;
+  font-size:18px;
+  opacity:0.9;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+  margin-top:35px;
+  padding:12px 30px;
+  border-radius:25px;
+  border:1px solid white;
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:white;
+  color:#0f2027;
+}
+
+/* ================= GAME ================= */
+
+#gameArea{
+  position:relative;
+  width:100%;
+  height:60vh;
+  overflow:hidden;
+  margin-top:30px;
+}
+
+.heart{
+  position:absolute;
+  font-size:28px;
+  cursor:pointer;
+  animation:fall 6s linear forwards;
+}
+
+@keyframes fall{
+  from{transform:translateY(-50px);}
+  to{transform:translateY(100vh);}
+}
+
+.popup{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  color:#ff4d6d;
+  padding:20px 35px;
+  border-radius:15px;
+  font-size:16px;
+  animation:fade 2.5s forwards;
+}
+
+@keyframes fade{
+  0%{opacity:1;}
+  100%{opacity:0;}
+}
+
+/* ================= WHEEL ================= */
+
+#wheelSection{
+  background:linear-gradient(to bottom,#141e30,#243b55);
+}
+
+.wheel-box{
+  position:relative;
+  width:320px;
+  height:320px;
+  margin-top:30px;
+}
+
+#wheel{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  border:6px solid white;
+  transition:transform 5s ease-out;
+}
+
+.pointer{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:18px solid transparent;
+  border-right:18px solid transparent;
+  border-bottom:28px solid white;
+}
+
+/* ================= LETTER ================= */
+
+#letterSection{
+  background:linear-gradient(to bottom,#141e30,#243b55);
+}
+
+.paper{
+  background:#fdf5e6;
+  color:#4b2e2e;
+  padding:60px;
+  max-width:750px;
+  border-radius:10px;
+  box-shadow:0 0 40px rgba(0,0,0,0.5);
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+  line-height:1.8;
+}
+
+</style>
+</head>
+<body>
+
+<!-- RAIN -->
+<script>
+for(let i=0;i<120;i++){
+  let drop=document.createElement("div");
+  drop.classList.add("rain");
+  drop.style.left=Math.random()*100+"vw";
+  drop.style.animationDuration=(2+Math.random()*2)+"s";
+  document.body.appendChild(drop);
+}
+</script>
+
+<!-- 1️⃣ FIRST SECTION -->
+<section class="section">
+  <div class="names">Shreya ❤️ Sarib</div>
+  <div class="tagline">Where Rain Meets The Rainbow</div>
+  <button class="btn" onclick="goToGame()">Let's Play a Game</button>
+</section>
+
+<!-- 2️⃣ GAME -->
+<section class="section" id="gameSection">
+  <h2>Catch 10 Hearts 💕</h2>
+  <div id="gameArea"></div>
+</section>
+
+<!-- 3️⃣ WHEEL -->
+<section class="section" id="wheelSection">
+  <h2>Spin Your Future 💫</h2>
+  <div class="wheel-box">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="320" height="320"></canvas>
+  </div>
+  <button class="btn" onclick="spinWheel()">Spin Now</button>
+  <button class="btn" onclick="goToLetter()">Read The Letter</button>
+</section>
+
+<!-- 4️⃣ LETTER -->
+<section class="section" id="letterSection">
+  <div class="paper">
+My Dearest Sarib,<br><br>
+
+Happy Anniversary to the man who turned my ordinary days into poetry.  
+From the moment our paths crossed, my world became softer, warmer, and infinitely more meaningful.  
+
+You are my calm in chaos, my shelter in storms, and the quiet strength that holds my heart together.  
+In your presence, I have found not just love, but peace — the kind that feels like home.  
+
+Through every laughter we shared, every silence we understood, and every challenge we faced,  
+my heart has only learned one truth — I choose you. Again and again.  
+
+I promise to walk beside you in sunshine and in rain,  
+to hold your hand in uncertainty,  
+and to cherish you not just for who you are,  
+but for the beautiful future we are building together.  
+
+You are not just my today.  
+You are my always.  
+
+Forever yours,  
+Shreya ❤️
+  </div>
+</section>
+
+<script>
+
+/* SCROLL */
+function goToGame(){
+  document.getElementById("gameSection").scrollIntoView({behavior:"smooth"});
+}
+
+/* GAME LOGIC */
+
+let count=0;
+const gameArea=document.getElementById("gameArea");
+
+const messages=[
+"You are my peace ❤️",
+"My forever person 💍",
+"My home 🏡",
+"My safe place 🤍",
+"My happiness 🌸",
+"My strength 💪",
+"My destiny ✨",
+"My heartbeat 💓",
+"My blessing 🌹",
+"My always ♾️"
+];
+
+function spawnHeart(){
+  if(count>=10){
+    document.getElementById("wheelSection").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*90+"%";
+  gameArea.appendChild(heart);
+
+  heart.onclick=()=>{
+    showMessage(messages[count]);
+    heart.remove();
+    count++;
+    spawnHeart();
+  };
+}
+
+function showMessage(text){
+  const pop=document.createElement("div");
+  pop.classList.add("popup");
+  pop.innerHTML=text;
+  gameArea.appendChild(pop);
+  setTimeout(()=>pop.remove(),2500);
+}
+
+spawnHeart();
+
+/* WHEEL */
+
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
+
+const options=[
+"Long Call 📞",
+"Dinner Date 🍽️",
+"Movie Night 🎬",
+"Secret Gift 🎁",
+"Tight Hug 🤗",
+"Surprise Plan 💫"
+];
+
+const colors=[
+"#ff6ec4",
+"#f093fb",
+"#f5576c",
+"#5ee7df",
+"#c471f5",
+"#43e97b"
+];
+
+function drawWheel(){
+  const arc=2*Math.PI/options.length;
+  for(let i=0;i<options.length;i++){
+    ctx.beginPath();
+    ctx.fillStyle=colors[i];
+    ctx.moveTo(160,160);
+    ctx.arc(160,160,160,i*arc,(i+1)*arc);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(160,160);
+    ctx.rotate(i*arc+arc/2);
+    ctx.fillStyle="white";
+    ctx.font="14px Poppins";
+    ctx.fillText(options[i],70,5);
+    ctx.restore();
+  }
+}
+
+drawWheel();
+
+function spinWheel(){
+  const degree=5000+Math.random()*3000;
+  canvas.style.transform="rotate("+degree+"deg)";
+}
+
+function goToLetter(){
+  document.getElementById("letterSection").scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
